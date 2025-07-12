@@ -1,25 +1,307 @@
-#app {
-  max-width: 1280px;
+/* 全局样式重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: normal;
+  background: #faf8ef;
+  color: #776e65;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.app {
+  text-align: center;
+  padding: 20px;
+  max-width: 600px;
   margin: 0 auto;
-  padding: 2rem;
+}
+
+/* 游戏容器 */
+.game-container {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* 游戏标题 */
+.game-header {
+  margin-bottom: 20px;
+}
+
+.game-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #776e65;
+  margin-bottom: 10px;
+}
+
+.game-intro {
+  font-size: 14px;
+  line-height: 20px;
+  margin-bottom: 25px;
+}
+
+/* 游戏控制区域 */
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+/* 分数显示 */
+.score-container {
+  display: flex;
+  gap: 10px;
+}
+
+.score-box {
+  background: #bbada0;
+  padding: 8px 15px;
+  border-radius: 3px;
+  color: white;
+  text-align: center;
+  min-width: 70px;
+}
+
+.score-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.score-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 新游戏按钮 */
+.new-game-button {
+  background: #8f7a66;
+  color: #f9f6f2;
+  border: none;
+  border-radius: 3px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.1s ease-in-out;
+}
+
+.new-game-button:hover {
+  background: #9f8a76;
+}
+
+/* 游戏板容器 */
+.game-board-container {
+  position: relative;
+  margin: 0 auto;
+  width: 500px;
+  height: 500px;
+}
+
+/* 游戏板 */
+.game-board {
+  position: relative;
+  background: #bbada0;
+  border-radius: 6px;
+  width: 500px;
+  height: 500px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* 网格单元格 */
+.grid-cell {
+  position: relative;
+  background: rgba(238, 228, 218, 0.35);
+  border-radius: 3px;
+}
+
+/* 方块样式 */
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #eee4da;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  font-weight: bold;
+  color: #776e65;
+  transition: all 0.15s ease-in-out;
+}
+
+/* 不同数字的方块颜色 */
+.tile-2 { background: #eee4da; color: #776e65; }
+.tile-4 { background: #ede0c8; color: #776e65; }
+.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile-128 { 
+  background: #edcf72; 
+  color: #f9f6f2; 
+  font-size: 45px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.2),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.14286);
+}
+.tile-256 { 
+  background: #edcc61; 
+  color: #f9f6f2; 
+  font-size: 45px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.32),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.19048);
+}
+.tile-512 { 
+  background: #edc850; 
+  color: #f9f6f2; 
+  font-size: 45px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.48),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.23810);
+}
+.tile-1024 { 
+  background: #edc53f; 
+  color: #f9f6f2; 
+  font-size: 35px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.64),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.28571);
+}
+.tile-2048 { 
+  background: #edc22e; 
+  color: #f9f6f2; 
+  font-size: 35px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.8),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.33333);
+}
+
+/* 超级大的数字 */
+.tile-4096,
+.tile-8192,
+.tile-16384 { 
+  background: #3c3a32; 
+  color: #f9f6f2; 
+  font-size: 30px;
+}
+
+/* 游戏结束覆盖层 */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(238, 228, 218, 0.73);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.game-over-content {
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.preact:hover {
-  filter: drop-shadow(0 0 2em #673ab8aa);
+.game-over-title {
+  font-size: 60px;
+  font-weight: bold;
+  color: #776e65;
+  margin-bottom: 30px;
 }
 
-.card {
-  padding: 2em;
+.restart-button {
+  background: #8f7a66;
+  color: #f9f6f2;
+  border: none;
+  border-radius: 3px;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.1s ease-in-out;
 }
 
-.read-the-docs {
-  color: #888;
+.restart-button:hover {
+  background: #9f8a76;
+}
+
+/* 游戏说明 */
+.game-instructions {
+  margin-top: 30px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  line-height: 1.65;
+}
+
+.game-instructions p {
+  margin-bottom: 10px;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 600px) {
+  .app {
+    padding: 10px;
+  }
+  
+  .game-title {
+    font-size: 36px;
+  }
+  
+  .game-board-container {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .game-board {
+    width: 320px;
+    height: 320px;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .tile {
+    font-size: 35px;
+  }
+  
+  .tile-128,
+  .tile-256,
+  .tile-512 {
+    font-size: 30px;
+  }
+  
+  .tile-1024,
+  .tile-2048 {
+    font-size: 25px;
+  }
+  
+  .tile-4096,
+  .tile-8192,
+  .tile-16384 {
+    font-size: 20px;
+  }
+  
+  .game-over-title {
+    font-size: 40px;
+  }
+  
+  .game-controls {
+    flex-direction: column;
+    gap: 15px;
+  }
 }
